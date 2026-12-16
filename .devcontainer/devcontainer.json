@@ -1,5 +1,5 @@
 {
-  "name": "Java 25 Classroom",
+  "name": "Java 25 Dev Container",
   "build": {
     "dockerfile": "Dockerfile"
   },
@@ -10,22 +10,30 @@
       "installMaven": true,
       "installGradle": false
     },
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-    "ghcr.io/devcontainers/features/sshd:1": {
-      "version": "latest"
-    }
+    "ghcr.io/devcontainers/features/node:2.1.0": {
+      "version": "lts"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/git-lfs:1": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
   "customizations": {
     "vscode": {
       "extensions": [
-        "vscjava.vscode-java-pack",
-        "vmware.vscode-boot-dev-pack",
+        "redhat.java",
+        "vscjava.vscode-maven",
+        "vscjava.vscode-test-runner",
+        "vscjava.vscode-spring-initializr",
+        "vmware.vscode-spring-boot",
         "redhat.vscode-xml",
         "redhat.vscode-yaml",
-        "ms-azuretools.vscode-containers",
         "jebbs.plantuml",
-        "GitHub.copilot",
-        "GitHub.copilot-chat",
+        "ms-azuretools.vscode-docker",
+        "openai.chatgpt",
+        "anthropic.claude-code",
+        "eamodio.gitlens",
+        "streetsidesoftware.code-spell-checker",
+        "yzhang.markdown-all-in-one",
         "EditorConfig.EditorConfig"
       ],
       "settings": {
@@ -36,16 +44,12 @@
             "default": true
           }
         ],
-        "java.compile.nullAnalysis.mode": "automatic",
-        "java.configuration.updateBuildConfiguration": "automatic",
         "editor.formatOnSave": true,
         "files.trimTrailingWhitespace": true,
         "files.insertFinalNewline": true
       }
     }
   },
-  "forwardPorts": [
-    8080
-  ],
-  "postCreateCommand": "java -version && mvn -version && docker --version"
+  "forwardPorts": [8080],
+  "postCreateCommand": "java -version && mvn -version && python3 --version && node --version && gh --version && git lfs version"
 }
